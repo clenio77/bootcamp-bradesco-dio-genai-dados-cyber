@@ -1,0 +1,101 @@
+ID,Data,Perfil,Produto,Canal,Nota,Categoria,Comentario
+1,2026-02-22,PJ,Cartão de Crédito,App,1,Bug,"Botão para contestar compra não funciona, clico e nada acontece."
+2,2026-02-23,PF,Pix,Chat,1,Reclamação,Pix demorou mais de 2 horas para cair na conta do favorecido hoje.
+3,2026-02-23,PF,Conta Corrente,App,1,Reclamação,"O assistente virtual do chat é muito burro, não entende termos simples e não passa para um humano."
+4,2026-02-26,PJ,Cartão de Crédito,Chat,1,Bug,"Botão para contestar compra não funciona, clico e nada acontece."
+5,2026-02-27,PJ,Investimentos,App,1,Reclamação,"O suporte do chat para investimentos PJ é péssimo, os atendentes não sabem tirar dúvidas de fundos."
+6,2026-02-28,PF,Conta Corrente,Chat,2,Reclamação,Tarifa de manutenção de conta PJ subiu sem nenhum aviso prévio.
+7,2026-03-01,PJ,Cartão de Crédito,App,2,Reclamação,Cobrança de anuidade indevida em um cartão que deveria ser gratuito.
+8,2026-03-01,PF,Investimentos,Chat,2,Reclamação,"O suporte do chat para investimentos PJ é péssimo, os atendentes não sabem tirar dúvidas de fundos."
+9,2026-03-02,PJ,Cartão de Crédito,Chat,3,Dúvida,Como funciona o parcelamento da fatura do cartão e qual a taxa cobrada?
+10,2026-03-02,PF,Conta Corrente,Chat,1,Reclamação,A fila de espera do chat está demorando mais de 50 minutos para um atendente humano responder.
+11,2026-03-03,PJ,Cartão de Crédito,Telefone,1,Reclamação,Fui tentar resolver uma compra duplicada no call center e desisti após 40 minutos de espera.
+12,2026-03-03,PJ,Investimentos,Chat,2,Bug,"Erro ao tentar resgatar o valor do CDB de liquidez diária, diz 'tente mais tarde'."
+13,2026-03-03,PF,Conta Corrente,Telefone,3,Reclamação,O call center telefônico transfere a ligação várias vezes e ninguém resolve o problema de bloqueio.
+14,2026-03-04,PJ,Pix,Chat,2,Reclamação,Limite diário de Pix é muito baixo e o processo de aumento demora mais de 24h para aprovar.
+15,2026-03-05,PF,Investimentos,Telefone,1,Bug,"Gráfico de rendimentos está bugado, mostrando valores zerados."
+16,2026-03-06,PJ,Pix,Telefone,1,Reclamação,Limite diário de Pix é muito baixo e o processo de aumento demora mais de 24h para aprovar.
+17,2026-03-07,PJ,Investimentos,App,1,Reclamação,"O suporte do chat para investimentos PJ é péssimo, os atendentes não sabem tirar dúvidas de fundos."
+18,2026-03-07,PJ,Pix,Telefone,1,Reclamação,Limite diário de Pix é muito baixo e o processo de aumento demora mais de 24h para aprovar.
+19,2026-03-08,PF,Investimentos,App,2,Bug,O app trava toda vez que entro na aba de ações da Bolsa.
+20,2026-03-08,PJ,Empréstimo,Telefone,1,Reclamação,Falta de transparência no custo efetivo total (CET) da simulação de financiamento.
+21,2026-03-09,PJ,Cartão de Crédito,Telefone,1,Bug,"Erro ao tentar gerar o cartão virtual temporário, diz 'serviço indisponível'."
+22,2026-03-10,PF,Conta Corrente,App,1,Reclamação,A fila de espera do chat está demorando mais de 50 minutos para um atendente humano responder.
+23,2026-03-10,PF,Pix,App,5,Elogio,A funcionalidade de Pix Copia e Cola é excelente e muito rápida.
+24,2026-03-10,PF,Cartão de Crédito,App,1,Bug,"Não consigo ver a fatura atual do cartão, a tela fica em branco."
+25,2026-03-13,PJ,Investimentos,App,5,Elogio,O resgate programado funciona perfeitamente.
+26,2026-03-13,PF,Investimentos,App,3,Dúvida,Qual é o prazo de carência para resgate do fundo de investimento de renda fixa?
+27,2026-03-14,PF,Empréstimo,App,5,Elogio,Taxas justas e ótimo parcelamento para empréstimo de capital de giro.
+28,2026-03-15,PF,Empréstimo,App,3,Bug,Dá erro interno do servidor ao aceitar os termos do contrato de crédito.
+29,2026-03-17,PJ,Investimentos,Chat,1,Reclamação,Demora excessiva para atualizar o saldo na conta após o resgate de um investimento de renda fixa.
+30,2026-03-17,PF,Empréstimo,App,3,Dúvida,Quais as garantias necessárias para contratar a linha de capital de giro PJ?
+31,2026-03-19,PF,Empréstimo,Chat,3,Bug,Dá erro interno do servidor ao aceitar os termos do contrato de crédito.
+32,2026-03-19,PJ,Pix,App,2,Reclamação,Taxa de Pix para cliente PJ é abusiva em comparação com outros bancos.
+33,2026-03-21,PJ,Conta Corrente,Chat,2,Reclamação,"O assistente virtual do chat é muito burro, não entende termos simples e não passa para um humano."
+34,2026-03-21,PJ,Pix,Chat,2,Bug,O aplicativo fecha sozinho quando tento fazer Pix acima de R$ 1.000.
+35,2026-03-21,PJ,Pix,Chat,1,Reclamação,Pix demorou mais de 2 horas para cair na conta do favorecido hoje.
+36,2026-03-22,PJ,Pix,App,1,Reclamação,Limite diário de Pix é muito baixo e o processo de aumento demora mais de 24h para aprovar.
+37,2026-03-23,PF,Cartão de Crédito,App,2,Reclamação,Cobrança de anuidade indevida em um cartão que deveria ser gratuito.
+38,2026-03-24,PJ,Cartão de Crédito,Chat,1,Bug,"Erro ao tentar gerar o cartão virtual temporário, diz 'serviço indisponível'."
+39,2026-03-25,PF,Conta Corrente,App,1,Reclamação,Tarifa de manutenção de conta PJ subiu sem nenhum aviso prévio.
+40,2026-03-25,PJ,Conta Corrente,Telefone,1,Bug,Saldo sumiu da tela inicial após a atualização do sistema.
+41,2026-03-29,PF,Conta Corrente,Telefone,1,Reclamação,"O assistente virtual do chat é muito burro, não entende termos simples e não passa para um humano."
+42,2026-03-29,PF,Investimentos,Telefone,1,Reclamação,"O suporte do chat para investimentos PJ é péssimo, os atendentes não sabem tirar dúvidas de fundos."
+43,2026-03-29,PF,Investimentos,App,3,Bug,"Gráfico de rendimentos está bugado, mostrando valores zerados."
+44,2026-03-30,PJ,Pix,App,1,Reclamação,Pix demorou mais de 2 horas para cair na conta do favorecido hoje.
+45,2026-03-31,PJ,Pix,App,2,Reclamação,Taxa de Pix para cliente PJ é abusiva em comparação com outros bancos.
+46,2026-03-31,PJ,Conta Corrente,App,1,Reclamação,"O assistente virtual do chat é muito burro, não entende termos simples e não passa para um humano."
+47,2026-04-01,PF,Empréstimo,Chat,1,Reclamação,Taxa de juros do empréstimo pessoal oferecida no app está muito mais alta que a dos concorrentes.
+48,2026-04-01,PF,Investimentos,App,1,Bug,O app trava toda vez que entro na aba de ações da Bolsa.
+49,2026-04-02,PJ,Pix,Chat,1,Reclamação,Taxa de Pix para cliente PJ é abusiva em comparação com outros bancos.
+50,2026-04-03,PJ,Empréstimo,App,2,Reclamação,Taxa de juros do empréstimo pessoal oferecida no app está muito mais alta que a dos concorrentes.
+51,2026-04-03,PF,Conta Corrente,Telefone,2,Reclamação,A fila de espera do chat está demorando mais de 50 minutos para um atendente humano responder.
+52,2026-04-03,PJ,Empréstimo,Chat,1,Reclamação,Falta de transparência no custo efetivo total (CET) da simulação de financiamento.
+53,2026-04-03,PF,Empréstimo,Telefone,4,Dúvida,Quais as garantias necessárias para contratar a linha de capital de giro PJ?
+54,2026-04-03,PJ,Investimentos,Chat,2,Reclamação,Demora excessiva para atualizar o saldo na conta após o resgate de um investimento de renda fixa.
+55,2026-04-04,PJ,Investimentos,Telefone,4,Dúvida,Qual é o prazo de carência para resgate do fundo de investimento de renda fixa?
+56,2026-04-05,PJ,Empréstimo,App,2,Reclamação,Falta de transparência no custo efetivo total (CET) da simulação de financiamento.
+57,2026-04-05,PF,Conta Corrente,App,5,Elogio,O extrato unificado ajuda muito a controlar as contas da minha empresa.
+58,2026-04-08,PJ,Conta Corrente,App,2,Reclamação,"O assistente virtual do chat é muito burro, não entende termos simples e não passa para um humano."
+59,2026-04-09,PJ,Investimentos,Chat,4,Dúvida,Qual a diferença prática de rendimento entre o CDB e a LCI oferecidos no app?
+60,2026-04-10,PJ,Cartão de Crédito,Chat,2,Reclamação,Fui tentar resolver uma compra duplicada no call center e desisti após 40 minutos de espera.
+61,2026-04-10,PJ,Conta Corrente,Chat,1,Bug,"O aplicativo diz que minha senha está incorreta, mas é a mesma de sempre."
+62,2026-04-11,PF,Conta Corrente,App,1,Bug,"O aplicativo diz que minha senha está incorreta, mas é a mesma de sempre."
+63,2026-04-13,PF,Cartão de Crédito,Telefone,1,Bug,"Não consigo ver a fatura atual do cartão, a tela fica em branco."
+64,2026-04-15,PF,Pix,Chat,2,Reclamação,Pix demorou mais de 2 horas para cair na conta do favorecido hoje.
+65,2026-04-16,PJ,Empréstimo,Telefone,4,Dúvida,Quais as garantias necessárias para contratar a linha de capital de giro PJ?
+66,2026-04-20,PJ,Conta Corrente,Chat,2,Reclamação,A fila de espera do chat está demorando mais de 50 minutos para um atendente humano responder.
+67,2026-04-23,PJ,Cartão de Crédito,Telefone,1,Reclamação,Fui tentar resolver uma compra duplicada no call center e desisti após 40 minutos de espera.
+68,2026-04-23,PJ,Cartão de Crédito,App,1,Bug,"Não consigo ver a fatura atual do cartão, a tela fica em branco."
+69,2026-04-24,PJ,Cartão de Crédito,Telefone,2,Bug,O limite disponível no app está diferente do valor correto contratado.
+70,2026-04-24,PF,Pix,Telefone,3,Dúvida,Qual o limite máximo que posso transferir por Pix durante o período noturno?
+71,2026-04-25,PF,Conta Corrente,App,1,Reclamação,A fila de espera do chat está demorando mais de 50 minutos para um atendente humano responder.
+72,2026-04-25,PF,Empréstimo,Chat,4,Dúvida,Como funciona a portabilidade de crédito de outro banco para cá?
+73,2026-04-26,PJ,Cartão de Crédito,Chat,4,Elogio,Liberação de limite extra temporário me ajudou muito na última viagem.
+74,2026-04-27,PJ,Conta Corrente,Chat,1,Bug,Erro de login 'Conexão falhou' mesmo com internet funcionando perfeitamente.
+75,2026-04-28,PJ,Cartão de Crédito,Telefone,1,Reclamação,Demora de mais de uma semana para analisarem meu pedido de aumento de limite.
+76,2026-04-29,PF,Empréstimo,Chat,2,Reclamação,Falta de transparência no custo efetivo total (CET) da simulação de financiamento.
+77,2026-04-29,PF,Pix,App,1,Bug,O Pix de PJ com chave CNPJ trava o aplicativo inteiro e preciso reiniciar.
+78,2026-04-30,PF,Pix,Telefone,2,Reclamação,Taxa de Pix para cliente PJ é abusiva em comparação com outros bancos.
+79,2026-04-30,PJ,Pix,Chat,2,Reclamação,Pix demorou mais de 2 horas para cair na conta do favorecido hoje.
+80,2026-04-30,PJ,Cartão de Crédito,App,3,Dúvida,Como funciona o parcelamento da fatura do cartão e qual a taxa cobrada?
+81,2026-04-30,PJ,Empréstimo,Telefone,2,Bug,Dá erro interno do servidor ao aceitar os termos do contrato de crédito.
+82,2026-05-01,PF,Cartão de Crédito,Chat,4,Dúvida,Consigo alterar a data de vencimento da minha fatura diretamente pelo app?
+83,2026-05-04,PJ,Investimentos,App,1,Reclamação,Demora excessiva para atualizar o saldo na conta após o resgate de um investimento de renda fixa.
+84,2026-05-06,PJ,Empréstimo,Telefone,2,Bug,O aplicativo não carrega os boletos para adiantamento de parcelas do empréstimo.
+85,2026-05-06,PF,Pix,App,1,Reclamação,Taxa de Pix para cliente PJ é abusiva em comparação com outros bancos.
+86,2026-05-08,PJ,Conta Corrente,Telefone,1,Bug,"O aplicativo diz que minha senha está incorreta, mas é a mesma de sempre."
+87,2026-05-08,PF,Cartão de Crédito,Chat,1,Reclamação,Demora de mais de uma semana para analisarem meu pedido de aumento de limite.
+88,2026-05-10,PJ,Empréstimo,Chat,5,Dúvida,Quais as garantias necessárias para contratar a linha de capital de giro PJ?
+89,2026-05-11,PF,Cartão de Crédito,App,1,Reclamação,Fui tentar resolver uma compra duplicada no call center e desisti após 40 minutos de espera.
+90,2026-05-12,PF,Cartão de Crédito,Chat,1,Reclamação,Demora de mais de uma semana para analisarem meu pedido de aumento de limite.
+91,2026-05-16,PF,Cartão de Crédito,Telefone,1,Reclamação,Cobrança de anuidade indevida em um cartão que deveria ser gratuito.
+92,2026-05-16,PF,Empréstimo,App,1,Bug,Dá erro interno do servidor ao aceitar os termos do contrato de crédito.
+93,2026-05-17,PF,Conta Corrente,Telefone,5,Elogio,O extrato unificado ajuda muito a controlar as contas da minha empresa.
+94,2026-05-17,PJ,Empréstimo,Telefone,1,Reclamação,Taxa de juros do empréstimo pessoal oferecida no app está muito mais alta que a dos concorrentes.
+95,2026-05-18,PJ,Investimentos,Chat,1,Reclamação,Demora excessiva para atualizar o saldo na conta após o resgate de um investimento de renda fixa.
+96,2026-05-18,PJ,Conta Corrente,Telefone,4,Dúvida,Como faço para exportar o extrato bancário no formato OFX para contabilidade?
+97,2026-05-18,PJ,Cartão de Crédito,Chat,1,Bug,"Não consigo ver a fatura atual do cartão, a tela fica em branco."
+98,2026-05-18,PJ,Empréstimo,Telefone,1,Reclamação,Taxa de juros do empréstimo pessoal oferecida no app está muito mais alta que a dos concorrentes.
+99,2026-05-20,PJ,Empréstimo,Telefone,1,Reclamação,Falta de transparência no custo efetivo total (CET) da simulação de financiamento.
+100,2026-05-23,PF,Investimentos,Telefone,1,Reclamação,Demora excessiva para atualizar o saldo na conta após o resgate de um investimento de renda fixa.

@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relatório de Análise de Experiência do Cliente - Banco Digital</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --surface-2: #22263a;
+      --border: #2d3248;
+      --text: #e4e6ef;
+      --text-muted: #8b8fa3;
+      --accent: #6366f1;
+      --accent-light: #818cf8;
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.1);
+      --orange: #f59e0b;
+      --orange-bg: rgba(245, 158, 11, 0.1);
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.1);
+      --blue: #3b82f6;
+      --blue-bg: rgba(59, 130, 246, 0.1);
+      --cyan: #06b6d4;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 2rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ---- HEADER ---- */
+    .header {
+      text-align: center;
+      padding: 3rem 2rem;
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #1e1b4b 100%);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+    .header h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #c7d2fe, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: .5rem;
+    }
+    .header p {
+      color: var(--text-muted);
+      font-size: .95rem;
+    }
+    .badge-row { display: flex; gap: .6rem; justify-content: center; margin-top: 1rem; flex-wrap: wrap; }
+    .badge {
+      display: inline-flex; align-items: center; gap: .35rem;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: .3rem .75rem; border-radius: 999px; font-size: .78rem;
+      color: var(--text-muted);
+    }
+    .badge .dot { width: 7px; height: 7px; border-radius: 50%; }
+
+    /* ---- SECTION ---- */
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+    }
+    section h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+    section h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 1.5rem 0 .75rem;
+      color: var(--accent-light);
+    }
+
+    /* ---- RESUMO EXECUTIVO ---- */
+    .exec-summary {
+      background: linear-gradient(135deg, rgba(99,102,241,.08), rgba(99,102,241,.02));
+      border-left: 4px solid var(--accent);
+      padding: 1.25rem 1.5rem;
+      border-radius: 0 10px 10px 0;
+      font-size: .95rem;
+      color: var(--text);
+    }
+
+    /* ---- KPI CARDS ---- */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .kpi-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .kpi-card .kpi-value {
+      font-size: 2rem;
+      font-weight: 800;
+    }
+    .kpi-card .kpi-label {
+      font-size: .8rem;
+      color: var(--text-muted);
+      margin-top: .25rem;
+    }
+    .kpi-card .kpi-sub {
+      font-size: .72rem;
+      color: var(--text-muted);
+      margin-top: .15rem;
+    }
+
+    /* ---- TABLES ---- */
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin: .75rem 0 1rem;
+      font-size: .88rem;
+      overflow: hidden;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    thead th {
+      background: var(--surface-2);
+      color: var(--accent-light);
+      font-weight: 600;
+      text-align: left;
+      padding: .75rem 1rem;
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+    }
+    thead th.center { text-align: center; }
+    tbody td {
+      padding: .7rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tbody td.center { text-align: center; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: rgba(99,102,241,.04); }
+
+    /* nota visual */
+    .nota { font-weight: 700; padding: .15rem .5rem; border-radius: 6px; font-size: .82rem; }
+    .nota-1 { background: var(--red-bg); color: var(--red); }
+    .nota-2 { background: var(--orange-bg); color: var(--orange); }
+    .nota-3 { background: rgba(234,179,8,.12); color: #eab308; }
+    .nota-4 { background: var(--green-bg); color: var(--green); }
+    .nota-5 { background: rgba(34,197,94,.18); color: #22c55e; }
+
+    /* categorias */
+    .cat { font-weight: 600; padding: .2rem .6rem; border-radius: 6px; font-size: .78rem; white-space: nowrap; }
+    .cat-bug { background: var(--red-bg); color: var(--red); }
+    .cat-reclamacao { background: var(--orange-bg); color: var(--orange); }
+    .cat-duvida { background: var(--blue-bg); color: var(--blue); }
+    .cat-elogio { background: var(--green-bg); color: var(--green); }
+
+    /* canal */
+    .canal { font-weight: 600; font-size: .82rem; }
+
+    /* perfil */
+    .perfil { font-weight: 600; padding: .2rem .6rem; border-radius: 6px; font-size: .78rem; }
+    .perfil-pf { background: rgba(6,182,212,.1); color: var(--cyan); }
+    .perfil-pj { background: rgba(168,85,247,.1); color: #a855f7; }
+
+    /* comentário */
+    .comentario { font-size: .84rem; color: var(--text-muted); line-height: 1.5; max-width: 400px; }
+
+    /* ---- CANAL DIAGNOSTIC ---- */
+    .canal-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .canal-card h4 {
+      font-size: .95rem;
+      font-weight: 700;
+      margin-bottom: .75rem;
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+    }
+    .canal-card ul { padding-left: 1.25rem; margin-bottom: .5rem; }
+    .canal-card li { margin-bottom: .4rem; font-size: .88rem; }
+    .canal-card li strong { color: var(--text); }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      padding: .5rem 1rem;
+      margin: .5rem 0;
+      background: rgba(99,102,241,.04);
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+      font-size: .85rem;
+      color: var(--text-muted);
+    }
+
+    /* ---- COMPARATIVO PF vs PJ ---- */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .compare-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .compare-card h4 { font-size: .9rem; font-weight: 700; margin-bottom: .6rem; }
+    .compare-card p, .compare-card li { font-size: .88rem; color: var(--text-muted); }
+    .compare-card ul { padding-left: 1.2rem; }
+    .compare-card li { margin-bottom: .35rem; }
+
+    /* ---- RANKING ---- */
+    .ranking-item {
+      display: flex;
+      gap: 1rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: .75rem;
+      align-items: flex-start;
+    }
+    .ranking-num {
+      min-width: 38px; height: 38px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 10px;
+      font-weight: 800; font-size: 1rem;
+    }
+    .rank-1 { background: var(--red-bg); color: var(--red); }
+    .rank-2 { background: var(--orange-bg); color: var(--orange); }
+    .rank-3 { background: rgba(234,179,8,.12); color: #eab308; }
+    .rank-4 { background: var(--blue-bg); color: var(--blue); }
+    .ranking-body h4 { font-size: .92rem; font-weight: 700; margin-bottom: .3rem; }
+    .ranking-body .tags { display: flex; gap: .4rem; margin-bottom: .5rem; flex-wrap: wrap; }
+    .tag-urgencia, .tag-impacto {
+      font-size: .72rem; font-weight: 600;
+      padding: .15rem .5rem; border-radius: 6px;
+    }
+    .tag-altissima { background: var(--red-bg); color: var(--red); }
+    .tag-alta { background: var(--orange-bg); color: var(--orange); }
+    .tag-media { background: var(--blue-bg); color: var(--blue); }
+    .ranking-body p { font-size: .86rem; color: var(--text-muted); }
+
+    /* ---- RECOMENDAÇÕES ---- */
+    .reco-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+    .reco-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .reco-card h4 { font-size: .92rem; font-weight: 700; margin-bottom: .75rem; display: flex; align-items: center; gap: .35rem; }
+    .reco-card ul { padding-left: 1.2rem; }
+    .reco-card li { font-size: .86rem; color: var(--text-muted); margin-bottom: .5rem; line-height: 1.5; }
+    .reco-card li strong { color: var(--text); }
+
+    /* ---- FOOTER ---- */
+    .footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: .78rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 700px) {
+      body { padding: 1rem; }
+      .compare-grid { grid-template-columns: 1fr; }
+      .reco-grid { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+      <h1>📊 Relatório de Análise de Experiência do Cliente</h1>
+      <p>Banco Digital — Período analisado: Março a Maio de 2026</p>
+      <p style="margin-top:.5rem; font-size:.88rem; color:var(--accent-light);">Autor: <strong>Clenio</strong> · <a href="https://github.com/clenio77/bootcamp-bradesco-dio-genai-dados-cyber" target="_blank" style="color:var(--accent-light); text-decoration:underline;">github.com/clenio77/bootcamp-bradesco-dio-genai-dados-cyber</a></p>
+      <div class="badge-row">
+        <span class="badge"><span class="dot" style="background:var(--red)"></span> 15 feedbacks analisados</span>
+        <span class="badge"><span class="dot" style="background:var(--orange)"></span> Nota média geral: 2.13</span>
+        <span class="badge"><span class="dot" style="background:var(--accent)"></span> 3 canais avaliados</span>
+      </div>
+    </div>
+
+    <!-- RESUMO EXECUTIVO -->
+    <section>
+      <h2>📌 Resumo Executivo</h2>
+      <div class="exec-summary">
+        A análise dos feedbacks revela um cenário <strong>crítico de insatisfação</strong>, concentrado principalmente no público <strong>Pessoa Jurídica (PJ)</strong>, cuja nota média foi de apenas <strong>1,57</strong> estrelas (em comparação com <strong>2,63</strong> de Pessoa Física). O descontentamento geral é impulsionado por atualizações recentes que causaram alta instabilidade no aplicativo, combinadas com canais de atendimento (chat e telefone) congestionados e pouco resolutivos. Embora existam elogios isolados à abertura de conta e ao visual da área de investimentos para PF, <strong>falhas técnicas graves estão travando a operação financeira diária dos clientes</strong>.
+      </div>
+    </section>
+
+    <!-- KPIs -->
+    <section>
+      <h2>📈 Indicadores-Chave (KPIs)</h2>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value" style="color:var(--red)">2.13</div>
+          <div class="kpi-label">Nota Média Geral</div>
+          <div class="kpi-sub">de 5.0 possíveis</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value" style="color:var(--orange)">73%</div>
+          <div class="kpi-label">Feedbacks Negativos</div>
+          <div class="kpi-sub">Bug + Reclamação</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value" style="color:var(--cyan)">1.57</div>
+          <div class="kpi-label">Nota Média PJ</div>
+          <div class="kpi-sub">0 elogios recebidos</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value" style="color:var(--green)">2.63</div>
+          <div class="kpi-label">Nota Média PF</div>
+          <div class="kpi-sub">2 elogios recebidos</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TABELA COMPLETA DE FEEDBACKS -->
+    <section>
+      <h2>🗂️ Base de Dados Analisada</h2>
+      <table>
+        <thead>
+          <tr>
+            <th class="center">ID</th>
+            <th class="center">Data</th>
+            <th class="center">Perfil</th>
+            <th>Produto</th>
+            <th class="center">Canal</th>
+            <th class="center">Nota</th>
+            <th class="center">Categoria</th>
+            <th>Comentário do Cliente</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="center">1</td><td class="center">15/03</td>
+            <td class="center"><span class="perfil perfil-pf">PF</span></td>
+            <td>Pix</td><td class="center"><span class="canal">📱 App</span></td>
+            <td class="center"><span class="nota nota-1">1</span></td>
+            <td class="center"><span class="cat cat-bug">Bug</span></td>
+            <td class="comentario">O aplicativo fecha sozinho toda vez que tento realizar um Pix acima de R$ 500. Um absurdo, fiquei na mão na fila do mercado.</td>
+          </tr>
+          <tr>
+            <td class="center">2</td><td class="center">20/03</td>
+            <td class="center"><span class="perfil perfil-pj">PJ</span></td>
+            <td>Conta Corrente</td><td class="center"><span class="canal">💬 Chat</span></td>
+            <td class="center"><span class="nota nota-2">2</span></td>
+            <td class="center"><span class="cat cat-reclamacao">Reclamação</span></td>
+            <td class="comentario">Estou tentando falar com o suporte via chat para liberar o limite de transferência da minha empresa. O atendente virtual não entende nada e a fila de espera está em mais de 40 minutos.</td>
+          </tr>
+          <tr>
+            <td class="center">3</td><td class="center">22/03</td>
+            <td class="center"><span class="perfil perfil-pf">PF</span></td>
+            <td>Empréstimo</td><td class="center"><span class="canal">📞 Telefone</span></td>
+            <td class="center"><span class="nota nota-1">1</span></td>
+            <td class="center"><span class="cat cat-reclamacao">Reclamação</span></td>
+            <td class="comentario">Fiquei 30 minutos na linha esperando ser atendido pelo call center para entender uma cobrança indevida na minha fatura de empréstimo. Desisti antes de falarem comigo.</td>
+          </tr>
+          <tr>
+            <td class="center">4</td><td class="center">02/04</td>
+            <td class="center"><span class="perfil perfil-pf">PF</span></td>
+            <td>Conta Corrente</td><td class="center"><span class="canal">📱 App</span></td>
+            <td class="center"><span class="nota nota-5">5</span></td>
+            <td class="center"><span class="cat cat-elogio">Elogio</span></td>
+            <td class="comentario">Abertura de conta muito rápida e simples pelo celular. Gostei bastante da facilidade do onboarding.</td>
+          </tr>
+          <tr>
+            <td class="center">5</td><td class="center">10/04</td>
+            <td class="center"><span class="perfil perfil-pj">PJ</span></td>
+            <td>Pix</td><td class="center"><span class="canal">📱 App</span></td>
+            <td class="center"><span class="nota nota-2">2</span></td>
+            <td class="center"><span class="cat cat-bug">Bug</span></td>
+            <td class="comentario">O app de PJ trava na tela de confirmação de transferência com chave CNPJ. Preciso reiniciar o celular para conseguir voltar a usar o app.</td>
+          </tr>
+          <tr>
+            <td class="center">6</td><td class="center">15/04</td>
+            <td class="center"><span class="perfil perfil-pf">PF</span></td>
+            <td>Cartão de Crédito</td><td class="center"><span class="canal">💬 Chat</span></td>
+            <td class="center"><span class="nota nota-3">3</span></td>
+            <td class="center"><span class="cat cat-duvida">Dúvida</span></td>
+            <td class="comentario">Queria saber como faço para aumentar o limite do meu cartão, mas o robô do chat só me manda links de ajuda que não respondem minha pergunta.</td>
+          </tr>
+          <tr>
+            <td class="center">7</td><td class="center">20/04</td>
+            <td class="center"><span class="perfil perfil-pj">PJ</span></td>
+            <td>Empréstimo</td><td class="center"><span class="canal">📞 Telefone</span></td>
+            <td class="center"><span class="nota nota-2">2</span></td>
+            <td class="center"><span class="cat cat-reclamacao">Reclamação</span></td>
+            <td class="comentario">O gerente PJ do call center demorou horas para retornar a ligação sobre a proposta de capital de giro da minha empresa. O atendimento telefônico está muito lento.</td>
+          </tr>
+          <tr>
+            <td class="center">8</td><td class="center">02/05</td>
+            <td class="center"><span class="perfil perfil-pf">PF</span></td>
+            <td>Cartão de Crédito</td><td class="center"><span class="canal">📱 App</span></td>
+            <td class="center"><span class="nota nota-1">1</span></td>
+            <td class="center"><span class="cat cat-bug">Bug</span></td>
+            <td class="comentario">Depois da última atualização do app, não consigo ver a fatura do meu cartão de crédito. Fica carregando infinitamente e dá erro de conexão.</td>
+          </tr>
+          <tr>
+            <td class="center">9</td><td class="center">05/05</td>
+            <td class="center"><span class="perfil perfil-pj">PJ</span></td>
+            <td>Investimentos</td><td class="center"><span class="canal">💬 Chat</span></td>
+            <td class="center"><span class="nota nota-1">1</span></td>
+            <td class="center"><span class="cat cat-reclamacao">Reclamação</span></td>
+            <td class="comentario">Suporte via chat horrível para PJ. Fiquei esperando atendimento das 14h até as 15h30 para resolver um problema de aplicação que não foi processada e ninguém respondeu.</td>
+          </tr>
+          <tr>
+            <td class="center">10</td><td class="center">12/05</td>
+            <td class="center"><span class="perfil perfil-pf">PF</span></td>
+            <td>Conta Corrente</td><td class="center"><span class="canal">📞 Telefone</span></td>
+            <td class="center"><span class="nota nota-4">4</span></td>
+            <td class="center"><span class="cat cat-duvida">Dúvida</span></td>
+            <td class="comentario">Liguei para tirar dúvida sobre tarifas da conta digital e a atendente foi muito simpática, mas a ligação caiu duas vezes antes de concluir.</td>
+          </tr>
+          <tr>
+            <td class="center">11</td><td class="center">15/05</td>
+            <td class="center"><span class="perfil perfil-pj">PJ</span></td>
+            <td>Cartão de Crédito</td><td class="center"><span class="canal">📱 App</span></td>
+            <td class="center"><span class="nota nota-1">1</span></td>
+            <td class="center"><span class="cat cat-bug">Bug</span></td>
+            <td class="comentario">O aplicativo para conta empresarial simplesmente não abre mais no meu celular Android após o último patch. Aparece a mensagem 'O aplicativo parou de funcionar' e fecha.</td>
+          </tr>
+          <tr>
+            <td class="center">12</td><td class="center">18/05</td>
+            <td class="center"><span class="perfil perfil-pf">PF</span></td>
+            <td>Investimentos</td><td class="center"><span class="canal">📱 App</span></td>
+            <td class="center"><span class="nota nota-4">4</span></td>
+            <td class="center"><span class="cat cat-elogio">Elogio</span></td>
+            <td class="comentario">Visual do aplicativo na parte de investimentos ficou muito bonito e fácil de entender após a atualização.</td>
+          </tr>
+          <tr>
+            <td class="center">13</td><td class="center">20/05</td>
+            <td class="center"><span class="perfil perfil-pj">PJ</span></td>
+            <td>Pix</td><td class="center"><span class="canal">💬 Chat</span></td>
+            <td class="center"><span class="nota nota-2">2</span></td>
+            <td class="center"><span class="cat cat-bug">Bug</span></td>
+            <td class="comentario">Tentando cadastrar uma nova chave Pix PJ no chat, mas o sistema retorna erro interno do servidor toda vez. O atendente humano do chat tentou ajudar mas o sistema dele também travou.</td>
+          </tr>
+          <tr>
+            <td class="center">14</td><td class="center">21/05</td>
+            <td class="center"><span class="perfil perfil-pf">PF</span></td>
+            <td>Cartão de Crédito</td><td class="center"><span class="canal">📱 App</span></td>
+            <td class="center"><span class="nota nota-2">2</span></td>
+            <td class="center"><span class="cat cat-reclamacao">Reclamação</span></td>
+            <td class="comentario">Não consigo contestar uma compra suspeita no app. O botão simplesmente não faz nada e quando tento ir para o chat a fila é imensa.</td>
+          </tr>
+          <tr>
+            <td class="center">15</td><td class="center">22/05</td>
+            <td class="center"><span class="perfil perfil-pj">PJ</span></td>
+            <td>Conta Corrente</td><td class="center"><span class="canal">📞 Telefone</span></td>
+            <td class="center"><span class="nota nota-1">1</span></td>
+            <td class="center"><span class="cat cat-reclamacao">Reclamação</span></td>
+            <td class="comentario">Tentei atendimento telefônico PJ para resolver bloqueio de segurança da conta. Fui transferido três vezes e em nenhuma das vezes conseguiram resolver o meu problema. Demorou mais de uma hora.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ESTATÍSTICAS -->
+    <section>
+      <h2>📊 Estatísticas por Canal, Perfil e Categoria</h2>
+
+      <h3>Satisfação por Canal</h3>
+      <table>
+        <thead>
+          <tr><th>Canal</th><th class="center">Contatos</th><th class="center">Nota Média</th><th class="center">Nível</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="canal">📱 App</span></td><td class="center">7</td><td class="center"><span class="nota nota-2">2.29</span></td><td class="center">⚠️ Crítico</td></tr>
+          <tr><td><span class="canal">💬 Chat</span></td><td class="center">4</td><td class="center"><span class="nota nota-2">2.00</span></td><td class="center">🔴 Grave</td></tr>
+          <tr><td><span class="canal">📞 Telefone</span></td><td class="center">4</td><td class="center"><span class="nota nota-2">2.00</span></td><td class="center">🔴 Grave</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Satisfação por Perfil de Cliente</h3>
+      <table>
+        <thead>
+          <tr><th>Perfil</th><th class="center">Contatos</th><th class="center">Nota Média</th><th class="center">Elogios</th><th class="center">Situação</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="perfil perfil-pf">Pessoa Física (PF)</span></td><td class="center">8</td><td class="center"><span class="nota nota-2">2.63</span></td><td class="center">2</td><td class="center">⚠️ Atenção</td></tr>
+          <tr><td><span class="perfil perfil-pj">Pessoa Jurídica (PJ)</span></td><td class="center">7</td><td class="center"><span class="nota nota-1">1.57</span></td><td class="center">0</td><td class="center">🔴 Crítico</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Distribuição por Categoria</h3>
+      <table>
+        <thead>
+          <tr><th>Categoria</th><th class="center">Contatos</th><th class="center">Nota Média</th><th class="center">% do Total</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="cat cat-reclamacao">Reclamação</span></td><td class="center">6</td><td class="center"><span class="nota nota-1">1.50</span></td><td class="center">40%</td></tr>
+          <tr><td><span class="cat cat-bug">Bug</span></td><td class="center">5</td><td class="center"><span class="nota nota-1">1.40</span></td><td class="center">33%</td></tr>
+          <tr><td><span class="cat cat-duvida">Dúvida</span></td><td class="center">2</td><td class="center"><span class="nota nota-3">3.50</span></td><td class="center">13%</td></tr>
+          <tr><td><span class="cat cat-elogio">Elogio</span></td><td class="center">2</td><td class="center"><span class="nota nota-4">4.50</span></td><td class="center">13%</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Matriz: Canal × Categoria</h3>
+      <table>
+        <thead>
+          <tr><th>Canal</th><th class="center">🐛 Bug</th><th class="center">❓ Dúvida</th><th class="center">⭐ Elogio</th><th class="center">😡 Reclamação</th><th class="center">Total</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="canal">📱 App</span></td><td class="center"><strong>4</strong></td><td class="center">0</td><td class="center">2</td><td class="center">1</td><td class="center"><strong>7</strong></td></tr>
+          <tr><td><span class="canal">💬 Chat</span></td><td class="center">1</td><td class="center">1</td><td class="center">0</td><td class="center"><strong>2</strong></td><td class="center"><strong>4</strong></td></tr>
+          <tr><td><span class="canal">📞 Telefone</span></td><td class="center">0</td><td class="center">1</td><td class="center">0</td><td class="center"><strong>3</strong></td><td class="center"><strong>4</strong></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- DIAGNÓSTICO POR CANAL -->
+    <section>
+      <h2>🔍 Diagnóstico por Canal</h2>
+
+      <div class="canal-card">
+        <h4>📱 Aplicativo Móvel (App)</h4>
+        <ul>
+          <li><strong>Problemas:</strong> Instabilidade severa após últimas atualizações, fechamento inesperado no meio de transações, botões essenciais travados.</li>
+          <li><strong>Pontos positivos:</strong> Onboarding de conta e novo visual de investimentos agradaram PF.</li>
+        </ul>
+        <blockquote>"O aplicativo para conta empresarial simplesmente não abre mais no meu celular Android após o último patch."</blockquote>
+        <blockquote>"O aplicativo fecha sozinho toda vez que tento realizar um Pix acima de R$ 500."</blockquote>
+        <blockquote>"Não consigo contestar uma compra suspeita no app. O botão simplesmente não faz nada..."</blockquote>
+      </div>
+
+      <div class="canal-card">
+        <h4>💬 Suporte via Chat</h4>
+        <ul>
+          <li><strong>Problemas:</strong> Chatbot ineficaz com respostas genéricas, filas de espera longas, sistema do atendente humano também trava.</li>
+        </ul>
+        <blockquote>"O atendente virtual não entende nada e a fila de espera está em mais de 40 minutos."</blockquote>
+        <blockquote>"O robô do chat só me manda links de ajuda que não respondem minha pergunta."</blockquote>
+        <blockquote>"O atendente humano tentou ajudar mas o sistema dele também travou."</blockquote>
+      </div>
+
+      <div class="canal-card">
+        <h4>📞 Atendimento Telefônico (Call Center)</h4>
+        <ul>
+          <li><strong>Problemas:</strong> Tempo de espera longo causando desistência, ligações caindo, excesso de transferências internas sem resolução.</li>
+        </ul>
+        <blockquote>"Fiquei 30 minutos na linha esperando... Desisti antes de falarem comigo."</blockquote>
+        <blockquote>"A atendente foi muito simpática, mas a ligação caiu duas vezes antes de concluir."</blockquote>
+        <blockquote>"Fui transferido três vezes e em nenhuma das vezes conseguiram resolver o meu problema."</blockquote>
+      </div>
+    </section>
+
+    <!-- COMPARATIVO PF vs PJ -->
+    <section>
+      <h2>👥 Comparativo: PF vs PJ</h2>
+      <p style="font-size:.9rem; color:var(--text-muted); margin-bottom:1rem;">
+        <strong style="color:var(--text)">Dores em comum:</strong> Ambos sofrem com tempo excessivo de espera nas filas de suporte e foram prejudicados pelas atualizações que quebraram funções essenciais.
+      </p>
+      <div class="compare-grid">
+        <div class="compare-card" style="border-top:3px solid var(--cyan);">
+          <h4><span class="perfil perfil-pf">PF</span> Pessoa Física — Nota média: 2.63</h4>
+          <ul>
+            <li>Alguma tolerância e percepção positiva sobre estética e facilidades iniciais</li>
+            <li>Reclamações ligadas a empecilhos de usabilidade individual (fatura, contestação)</li>
+            <li>2 elogios registrados (onboarding e visual de investimentos)</li>
+          </ul>
+        </div>
+        <div class="compare-card" style="border-top:3px solid #a855f7;">
+          <h4><span class="perfil perfil-pj">PJ</span> Pessoa Jurídica — Nota média: 1.57</h4>
+          <ul>
+            <li><strong style="color:var(--red)">Situação de extrema gravidade — nenhum elogio registrado</strong></li>
+            <li>Problemas impactam diretamente a operação do negócio do cliente</li>
+            <li>App empresarial não abre, transferências CNPJ travam, bloqueios sem solução</li>
+            <li>Gerente demora horas para retornar sobre capital de giro</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- RANKING -->
+    <section>
+      <h2>🚨 Ranking de Problemas por Urgência e Impacto</h2>
+
+      <div class="ranking-item">
+        <div class="ranking-num rank-1">1</div>
+        <div class="ranking-body">
+          <h4>Instabilidade Crítica do App Após Atualizações</h4>
+          <div class="tags">
+            <span class="tag-urgencia tag-altissima">Urgência: Altíssima</span>
+            <span class="tag-impacto tag-altissima">Impacto: Altíssimo</span>
+          </div>
+          <p>Impede o cliente de acessar o banco. Se o app empresarial não abre ou fecha sozinho, o usuário fica totalmente paralisado.</p>
+          <blockquote>"O aplicativo para conta empresarial simplesmente não abre mais... Aparece a mensagem 'O aplicativo parou de funcionar' e fecha."</blockquote>
+        </div>
+      </div>
+
+      <div class="ranking-item">
+        <div class="ranking-num rank-2">2</div>
+        <div class="ranking-body">
+          <h4>Falhas Críticas em Fluxos de Pagamento e Segurança</h4>
+          <div class="tags">
+            <span class="tag-urgencia tag-altissima">Urgência: Altíssima</span>
+            <span class="tag-impacto tag-alta">Impacto: Alto</span>
+          </div>
+          <p>O cliente tenta movimentar dinheiro (Pix) ou reaver acesso à conta e o sistema falha, gerando constrangimentos comerciais severos.</p>
+          <blockquote>"O app de PJ trava na tela de confirmação de transferência com chave CNPJ." / "O aplicativo fecha sozinho toda vez que tento realizar um Pix acima de R$ 500."</blockquote>
+        </div>
+      </div>
+
+      <div class="ranking-item">
+        <div class="ranking-num rank-3">3</div>
+        <div class="ranking-body">
+          <h4>Altas Filas de Espera e Ineficácia do Chatbot</h4>
+          <div class="tags">
+            <span class="tag-urgencia tag-alta">Urgência: Alta</span>
+            <span class="tag-impacto tag-alta">Impacto: Alto</span>
+          </div>
+          <p>Quando o app quebra, o cliente busca o suporte e se depara com barreiras automatizadas inúteis e esperas de 40 minutos a 1h30, amplificando o abandono.</p>
+          <blockquote>"Fiquei esperando atendimento das 14h até as 15h30 para resolver um problema de aplicação que não foi processada e ninguém respondeu."</blockquote>
+        </div>
+      </div>
+
+      <div class="ranking-item">
+        <div class="ranking-num rank-4">4</div>
+        <div class="ranking-body">
+          <h4>Funcionalidades Interrompidas e Instabilidade nas Ferramentas de Suporte</h4>
+          <div class="tags">
+            <span class="tag-urgencia tag-media">Urgência: Média</span>
+            <span class="tag-impacto tag-media">Impacto: Médio</span>
+          </div>
+          <p>Botões quebrados (contestação) geram mais chamados nas filas. Quando o sistema interno do atendente cai ou a ligação cai, o problema não se resolve.</p>
+          <blockquote>"O botão simplesmente não faz nada..." / "o sistema dele [atendente] também travou."</blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECOMENDAÇÕES -->
+    <section>
+      <h2>💡 Recomendações Práticas para os Times</h2>
+      <div class="reco-grid">
+        <div class="reco-card">
+          <h4>🛠️ Equipe de Produto</h4>
+          <ul>
+            <li><strong>Ajuste imediato no Chatbot:</strong> Reescrever fluxos do atendente virtual. Casos de limites, investimentos ou contestações devem ir direto para a fila humana.</li>
+            <li><strong>Correção de Recursos no App:</strong> Priorizar conserto do botão de contestação e dos gargalos no fluxo de Pix (limite > R$500 e chaves CNPJ).</li>
+            <li><strong>Melhoria no Painel do Atendente:</strong> Corrigir travamentos na tela interna para que os atendentes consigam concluir os chamados.</li>
+          </ul>
+        </div>
+        <div class="reco-card">
+          <h4>⚙️ Equipe de Tecnologia</h4>
+          <ul>
+            <li><strong>Homologação e Testes de QA Robustos:</strong> Adotar testes em diversos aparelhos antes de cada atualização, com liberação gradual (em lotes).</li>
+            <li><strong>Infraestrutura de Redes e Telefonia:</strong> Investigar erros internos de servidor no cadastro de chaves Pix e corrigir instabilidade na central telefônica.</li>
+          </ul>
+        </div>
+        <div class="reco-card">
+          <h4>📞 Equipe de Operações</h4>
+          <ul>
+            <li><strong>Dimensionamento de Pessoal:</strong> Aumentar temporariamente o contingente de atendentes humanos nos horários de pico (especialmente à tarde).</li>
+            <li><strong>Célula de Resolução PJ:</strong> Criar fluxo prioritário para empresas e bloqueios de segurança, com regra de no máximo 2 transferências internas.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      Relatório gerado em maio de 2026 · Bootcamp Bradesco - GenAI, Dados & Cyber · DIO<br>
+      Autor: Clenio · <a href="https://github.com/clenio77/bootcamp-bradesco-dio-genai-dados-cyber" target="_blank" style="color:var(--accent-light);">github.com/clenio77/bootcamp-bradesco-dio-genai-dados-cyber</a>
+    </div>
+
+  </div>
+</body>
+</html>
