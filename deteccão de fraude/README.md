@@ -49,13 +49,43 @@ Para solucionar a extrema assimetria do dataset e capturar os padrões ocultos, 
 
 ---
 
+## ⚡ 6. API de Inferência em Tempo Real (FastAPI)
+
+Para implantar o modelo em produção, o repositório conta com uma infraestrutura de microsserviço pronta para receber transações e responder com análises de risco de sub-milissegundos.
+
+* **`xgb_model.json`**: O modelo XGBoost campeão, serializado e pronto para produção.
+* **`app.py`**: Aplicação FastAPI que carrega o modelo em memória e expõe os endpoints:
+  * `POST /predict`: Recebe o payload com as 29 variáveis e retorna a probabilidade de fraude e o status (`APPROVED` ou `BLOCKED`).
+  * `GET /health`: Monitoramento de saúde e versão da API.
+* **`test_api.py`**: Script cliente que envia payloads de transações reais (extraídas da base do Kaggle) para testar o microsserviço localmente.
+
+---
+
 ## ⚙️ Como Executar o Projeto
 
-1. Clone o repositório.
-2. Certifique-se de que possui as bibliotecas em seu ambiente virtual (`pandas`, `scikit-learn`, `xgboost`, `lightgbm`, `tensorflow`, `shap`, `imbalanced-learn`).
-3. Baixe e inclua o arquivo `creditcard.csv` na pasta raiz.
-4. Execute o notebook `Fraudes_em_cartões_bancários_machine_learning.ipynb` em seu Jupyter/VS Code.
+### Pré-requisitos
+Certifique-se de ter as bibliotecas instaladas no seu ambiente virtual. Caso precise instalar:
+```bash
+pip install pandas scikit-learn xgboost lightgbm tensorflow shap imbalanced-learn fastapi uvicorn requests
+```
+Baixe e inclua o arquivo `creditcard.csv` na pasta raiz (ele está configurado no `.gitignore` para não ser enviado ao repositório).
+
+### Passo 1: Executar o Notebook
+Execute o notebook `Fraudes_em_cartões_bancários_machine_learning.ipynb` em seu Jupyter/VS Code. A última célula irá treinar e salvar o modelo `xgb_model.json`.
+
+### Passo 2: Executar a API de Inferência
+Hospede o microsserviço localmente via Uvicorn na porta 8000:
+```bash
+uvicorn app:app --port 8000
+```
+
+### Passo 3: Executar os Testes da API
+Em outro terminal, execute o script cliente para disparar transações de teste e verificar a resposta em tempo real:
+```bash
+python test_api.py
+```
 
 ---
 
 **Referência Original dos Dados:** [Kaggle - Credit Card Fraud Detection](https://www.kaggle.com/mlg-ulb/creditcardfraud)
+
