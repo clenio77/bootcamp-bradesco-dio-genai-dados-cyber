@@ -1,0 +1,15 @@
+# Python Virtual Environment
+deteccão de fraude/venv/
+venv/
+.venv/
+env/
+
+# Large Dataset (Excede 100MB)
+deteccão de fraude/creditcard.csv
+*.csv
+
+# Python/Jupyter caches e arquivos temporários
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
