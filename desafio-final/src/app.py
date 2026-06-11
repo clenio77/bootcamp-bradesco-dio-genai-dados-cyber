@@ -163,10 +163,24 @@ st.markdown("""
 # ────────────────────────────────────────────────────────
 # 2. INICIALIZAÇÃO DO AGENTE BIA E ESTADO DO CHAT
 # ────────────────────────────────────────────────────────
-if "agente" not in st.session_state:
-    with st.spinner("Inicializando consultoria financeira BIA..."):
+import os
+from dotenv import load_dotenv
+from config import ROOT_DIR
+
+# Forçar recarregamento das variáveis de ambiente a cada rerun do Streamlit para detectar alterações no .env
+load_dotenv(ROOT_DIR / ".env", override=True)
+api_key_atual = os.environ.get("GEMINI_API_KEY", "")
+model_atual = os.environ.get("GEMINI_MODEL", "gemini-2.0-flash")
+
+# Reinicializar o orquestrador dinamicamente se a chave ou o modelo mudaram no arquivo .env
+if ("agente" not in st.session_state or 
+    st.session_state.get("api_key_antiga") != api_key_atual or 
+    st.session_state.get("model_antigo") != model_atual):
+    with st.spinner("Inicializando consultoria financeira BIA com configurações do .env..."):
         try:
             st.session_state.agente = AgenteBIA()
+            st.session_state.api_key_antiga = api_key_atual
+            st.session_state.model_antigo = model_atual
         except Exception as e:
             st.error(f"Erro crítico ao carregar dados do agente: {e}")
             st.stop()

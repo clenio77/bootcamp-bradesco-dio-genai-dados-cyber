@@ -54,23 +54,30 @@ class AgenteBIA:
     ]
 
     def __init__(self, demo_mode: bool = None):
+        # Recarregar variáveis de ambiente no construtor para capturar mudanças locais no .env
+        from dotenv import load_dotenv
+        from config import ROOT_DIR
+        load_dotenv(ROOT_DIR / ".env", override=True)
+
+        api_key = os.environ.get("GEMINI_API_KEY", "")
+        self.model_name = os.environ.get("GEMINI_MODEL", "gemini-2.0-flash")
+
         self.base = self.carregar_dados()
         
         # Define se roda no modo demo (respostas pré-definidas/offline)
         if demo_mode is not None:
             self.demo_mode = demo_mode
         else:
-            self.demo_mode = not bool(GEMINI_API_KEY)
+            self.demo_mode = not bool(api_key)
 
         self.client = None
         self.types = types
-        self.model_name = MODEL_NAME
         self.historico = []
 
         if not self.demo_mode:
             try:
                 # Inicializa o cliente oficial da biblioteca google-genai
-                self.client = genai.Client(api_key=GEMINI_API_KEY)
+                self.client = genai.Client(api_key=api_key)
             except Exception as e:
                 self.demo_mode = True
                 print(f"[Aviso] Erro ao inicializar o Gemini API, ativando Modo Demo. Detalhes: {e}")
