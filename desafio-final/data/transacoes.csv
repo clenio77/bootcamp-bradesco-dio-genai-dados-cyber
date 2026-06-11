@@ -1,0 +1,181 @@
+data,descricao,categoria,valor,tipo
+2025-12-13,Condomínio,moradia,588.19,debito
+2025-12-14,Supermercado Extra,alimentacao,204.05,debito
+2025-12-16,Sushi Express,alimentacao,344.93,debito
+2025-12-17,Hora Extra,salario,5500.0,credito
+2025-12-18,Clube de Assinatura,lazer,231.04,debito
+2025-12-21,Uber — Corrida,transporte,88.35,debito
+2025-12-21,Telefone Vivo Residencial,moradia,840.64,debito
+2025-12-21,Academia Smart Fit,lazer,78.6,debito
+2025-12-22,Posto Ipiranga,transporte,94.58,debito
+2025-12-22,Pizzaria Roma,alimentacao,351.08,debito
+2025-12-23,VLT Rio,transporte,86.56,debito
+2025-12-23,Internet Claro Residencial,moradia,196.02,debito
+2025-12-24,Hortifruti,alimentacao,85.49,debito
+2025-12-25,VLT Rio,transporte,120.14,debito
+2025-12-26,Posto Ipiranga,transporte,156.68,debito
+2025-12-27,Livraria Saraiva,lazer,252.6,debito
+2025-12-28,Condomínio,moradia,593.91,debito
+2025-12-30,Combustível Shell,transporte,139.28,debito
+2025-12-30,Sushi Express,alimentacao,326.31,debito
+2025-12-31,Telefone Vivo Residencial,moradia,724.75,debito
+2026-01-03,DIO — Bootcamp,educacao,802.63,debito
+2026-01-05,Presente — Loja Online,outros,213.94,debito
+2026-01-07,Hortifruti,alimentacao,91.88,debito
+2026-01-08,Aplicação CDB Bradesco,investimento,1040.05,credito
+2026-01-09,iFood — Restaurante,alimentacao,29.51,debito
+2026-01-11,Supermercado Extra,alimentacao,116.54,debito
+2026-01-12,Gás Comgás,moradia,713.05,debito
+2026-01-12,Aluguel Mensal,moradia,527.33,debito
+2026-01-12,Conta de Luz CEMIG,moradia,1139.59,debito
+2026-01-14,Supermercado Extra,alimentacao,84.38,debito
+2026-01-14,Mensalidade Faculdade,educacao,373.32,debito
+2026-01-15,Bilhete Único — Ônibus,transporte,130.16,debito
+2026-01-16,Hora Extra,salario,5500.0,credito
+2026-01-17,DIO — Bootcamp,educacao,715.24,debito
+2026-01-18,Livraria Saraiva,lazer,213.26,debito
+2026-01-18,Pizzaria Roma,alimentacao,211.73,debito
+2026-01-18,Mercado Pão de Açúcar,alimentacao,337.71,debito
+2026-01-20,Academia Smart Fit,lazer,55.02,debito
+2026-01-21,IPTU Parcela,moradia,189.66,debito
+2026-01-22,Bilhete Único — Ônibus,transporte,177.57,debito
+2026-01-23,Gás Comgás,moradia,138.34,debito
+2026-01-23,TED para Familiar,outros,191.26,debito
+2026-01-24,Show/Evento Ingresso,lazer,265.8,debito
+2026-01-24,Padaria do Bairro,alimentacao,362.07,debito
+2026-01-25,Cinema Cinépolis,lazer,258.44,debito
+2026-01-26,Mercado Pão de Açúcar,alimentacao,333.44,debito
+2026-01-26,IPTU Parcela,moradia,465.01,debito
+2026-01-26,IPTU Parcela,moradia,256.32,debito
+2026-01-28,Laboratório Fleury,saude,303.64,debito
+2026-01-29,Aluguel Mensal,moradia,585.66,debito
+2026-01-29,Combustível Shell,transporte,208.99,debito
+2026-01-31,IPTU Parcela,moradia,527.64,debito
+2026-02-01,Livro Técnico Amazon,educacao,567.62,debito
+2026-02-01,VLT Rio,transporte,98.47,debito
+2026-02-06,Sushi Express,alimentacao,312.85,debito
+2026-02-06,Steam — Jogo,lazer,64.32,debito
+2026-02-06,Mercado Pão de Açúcar,alimentacao,190.7,debito
+2026-02-07,Pizzaria Roma,alimentacao,115.92,debito
+2026-02-11,IPTU Parcela,moradia,672.61,debito
+2026-02-11,Academia Fisioterapia,saude,553.74,debito
+2026-02-11,Farmácia Pague Menos,saude,275.46,debito
+2026-02-13,McDonald's,alimentacao,142.63,debito
+2026-02-14,Gás Comgás,moradia,791.97,debito
+2026-02-14,Sushi Express,alimentacao,119.12,debito
+2026-02-15,Pro-labore,salario,5500.0,credito
+2026-02-15,Lanchonete Central,alimentacao,104.01,debito
+2026-02-17,IPTU Parcela,moradia,836.7,debito
+2026-02-18,Condomínio,moradia,1013.79,debito
+2026-02-19,Shopping — Roupas,lazer,71.53,debito
+2026-02-19,Supermercado Extra,alimentacao,72.73,debito
+2026-02-21,Combustível Shell,transporte,126.91,debito
+2026-02-21,Lanchonete Central,alimentacao,64.53,debito
+2026-02-22,Dentista Particular,saude,367.94,debito
+2026-02-23,iFood — Restaurante,alimentacao,107.08,debito
+2026-02-24,Posto Ipiranga,transporte,21.2,debito
+2026-02-26,McDonald's,alimentacao,193.33,debito
+2026-02-26,Consulta Médica Particular,saude,134.49,debito
+2026-02-27,iFood — Restaurante,alimentacao,280.8,debito
+2026-03-01,Rappi — Delivery,alimentacao,62.77,debito
+2026-03-02,Supermercado Extra,alimentacao,231.04,debito
+2026-03-05,Hortifruti,alimentacao,50.3,debito
+2026-03-05,Cinema Cinépolis,lazer,240.93,debito
+2026-03-06,Rappi — Delivery,alimentacao,43.76,debito
+2026-03-08,Padaria do Bairro,alimentacao,227.62,debito
+2026-03-10,Lanchonete Central,alimentacao,246.99,debito
+2026-03-10,Rappi — Delivery,alimentacao,335.73,debito
+2026-03-12,Rappi — Delivery,alimentacao,91.47,debito
+2026-03-12,Livraria Saraiva,lazer,155.17,debito
+2026-03-16,Sushi Express,alimentacao,22.68,debito
+2026-03-16,Telefone Vivo Residencial,moradia,932.58,debito
+2026-03-17,Salário — Empresa XYZ Ltda,salario,5500.0,credito
+2026-03-17,Mercado Pão de Açúcar,alimentacao,300.57,debito
+2026-03-19,Aluguel Mensal,moradia,283.66,debito
+2026-03-19,Supermercado Extra,alimentacao,322.64,debito
+2026-03-21,iFood — Restaurante,alimentacao,340.95,debito
+2026-03-22,IPTU Parcela,moradia,568.76,debito
+2026-03-22,Pizzaria Roma,alimentacao,35.87,debito
+2026-03-22,Transferência Poupança,investimento,716.62,credito
+2026-03-23,Hortifruti,alimentacao,160.63,debito
+2026-03-23,Posto Ipiranga,transporte,130.07,debito
+2026-03-24,Show/Evento Ingresso,lazer,236.42,debito
+2026-03-25,Uber — Corrida,transporte,94.09,debito
+2026-03-25,Pizzaria Roma,alimentacao,325.36,debito
+2026-03-26,Saque Banco24h,outros,190.83,debito
+2026-03-31,Conta de Água COPASA,moradia,598.14,debito
+2026-03-31,Bilhete Único — Ônibus,transporte,149.82,debito
+2026-04-02,Conta de Luz CEMIG,moradia,568.14,debito
+2026-04-02,Compra Diversa,outros,157.82,debito
+2026-04-02,IPTU Parcela,moradia,1188.27,debito
+2026-04-04,Pizzaria Roma,alimentacao,28.96,debito
+2026-04-04,Doação,outros,243.25,debito
+2026-04-04,Livraria Saraiva,lazer,66.61,debito
+2026-04-05,McDonald's,alimentacao,153.37,debito
+2026-04-05,Condomínio,moradia,461.18,debito
+2026-04-08,Curso Udemy,educacao,276.78,debito
+2026-04-08,Condomínio,moradia,1020.65,debito
+2026-04-08,Farmácia Droga Raia,saude,139.63,debito
+2026-04-09,Conta de Luz CEMIG,moradia,245.28,debito
+2026-04-09,Conta de Água COPASA,moradia,1010.42,debito
+2026-04-10,iFood — Restaurante,alimentacao,335.47,debito
+2026-04-10,Spotify Premium,lazer,54.66,debito
+2026-04-11,Escola Particular,educacao,621.88,debito
+2026-04-11,Clube de Assinatura,lazer,148.48,debito
+2026-04-12,Supermercado Extra,alimentacao,199.45,debito
+2026-04-12,Padaria do Bairro,alimentacao,154.81,debito
+2026-04-15,Supermercado Extra,alimentacao,17.62,debito
+2026-04-16,Bônus Anual,salario,5500.0,credito
+2026-04-16,Hortifruti,alimentacao,364.38,debito
+2026-04-16,99Taxi,transporte,106.59,debito
+2026-04-17,Pizzaria Roma,alimentacao,348.29,debito
+2026-04-17,Padaria do Bairro,alimentacao,199.65,debito
+2026-04-18,Gás Comgás,moradia,561.47,debito
+2026-04-18,Previdência PGBL,investimento,2077.99,credito
+2026-04-19,Aporte Fundo DI,investimento,2042.21,credito
+2026-04-21,Aluguel Mensal,moradia,165.12,debito
+2026-04-23,Padaria do Bairro,alimentacao,210.74,debito
+2026-04-24,iFood — Restaurante,alimentacao,40.01,debito
+2026-04-26,Aplicação CDB Bradesco,investimento,2656.11,credito
+2026-04-28,Condomínio,moradia,817.91,debito
+2026-04-29,Transferência Poupança,investimento,1199.02,credito
+2026-04-29,Consulta Médica Particular,saude,373.39,debito
+2026-04-30,Consulta Médica Particular,saude,579.71,debito
+2026-04-30,IPTU Parcela,moradia,684.1,debito
+2026-05-01,Óculos Ótica Diniz,saude,426.43,debito
+2026-05-01,Seguro Residencial,moradia,912.89,debito
+2026-05-02,Doação,outros,232.18,debito
+2026-05-04,Escola Particular,educacao,70.76,debito
+2026-05-06,Presente — Loja Online,outros,132.29,debito
+2026-05-09,Academia Fisioterapia,saude,404.36,debito
+2026-05-10,Condomínio,moradia,886.12,debito
+2026-05-10,Moto Táxi App,transporte,104.77,debito
+2026-05-11,Hortifruti,alimentacao,278.27,debito
+2026-05-13,Plano de Saúde Bradesco Saúde,saude,112.88,debito
+2026-05-14,Tesouro Direto — Selic,investimento,2357.42,credito
+2026-05-14,99Taxi,transporte,192.55,debito
+2026-05-14,Padaria do Bairro,alimentacao,285.98,debito
+2026-05-16,13º Salário,salario,5500.0,credito
+2026-05-18,Dentista Particular,saude,194.19,debito
+2026-05-18,Escola Particular,educacao,837.41,debito
+2026-05-21,Consulta Médica Particular,saude,516.81,debito
+2026-05-22,McDonald's,alimentacao,275.44,debito
+2026-05-23,Conta de Água COPASA,moradia,90.43,debito
+2026-05-24,Aporte Fundo DI,investimento,2649.88,credito
+2026-05-24,Bilhete Único — Ônibus,transporte,17.71,debito
+2026-05-24,Supermercado Extra,alimentacao,300.15,debito
+2026-05-24,Rappi — Delivery,alimentacao,367.91,debito
+2026-05-25,Show/Evento Ingresso,lazer,152.23,debito
+2026-05-27,Sushi Express,alimentacao,226.4,debito
+2026-05-28,Telefone Vivo Residencial,moradia,183.37,debito
+2026-05-28,Previdência PGBL,investimento,2052.76,credito
+2026-05-30,VLT Rio,transporte,162.7,debito
+2026-05-30,Livro Técnico Amazon,educacao,53.01,debito
+2026-05-31,Conta de Luz CEMIG,moradia,425.25,debito
+2026-06-01,Aluguel Mensal,moradia,1041.62,debito
+2026-06-02,iFood — Restaurante,alimentacao,328.77,debito
+2026-06-02,Mercado Pão de Açúcar,alimentacao,308.84,debito
+2026-06-03,Condomínio,moradia,209.18,debito
+2026-06-07,Livraria Saraiva,lazer,299.16,debito
+2026-06-08,Aplicação CDB Bradesco,investimento,2072.82,credito
+2026-06-10,Shopping — Roupas,lazer,187.73,debito

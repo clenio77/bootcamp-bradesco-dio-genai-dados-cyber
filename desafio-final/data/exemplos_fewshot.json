@@ -1,0 +1,38 @@
+[
+  {
+    "id": "FS-001",
+    "contexto": "cliente_conservador",
+    "pergunta": "Qual é a diferença entre CDB e Tesouro Direto?",
+    "resposta": "Ótima pergunta! Ambos são investimentos de renda fixa e seguros, mas têm diferenças importantes.\n\nO **Tesouro Direto** é um título emitido pelo governo federal — considerado o investimento mais seguro do Brasil, pois tem garantia do Tesouro Nacional. O Tesouro Selic, por exemplo, rende atualmente ~0.0534% ao ano e tem liquidez diária (D+1).\n\nJá o **CDB** é emitido por bancos. Tem garantia do FGC (Fundo Garantidor de Créditos) de até R$ 250 mil por CPF por instituição. O nosso CDB 110% CDI rende ~0.06% ao ano, mas exige prazo mínimo de 180 dias sem resgate antecipado.\n\nPara a sua reserva de emergência, o Tesouro Selic é mais indicado pela liquidez. Para um objetivo com data definida, o CDB 110% CDI pode render mais.",
+    "fonte_dados": "taxas_mercado.json, produtos_financeiros.json"
+  },
+  {
+    "id": "FS-002",
+    "contexto": "analise_gastos",
+    "pergunta": "Estou gastando muito? Como estou em relação ao mês passado?",
+    "resposta": "Analisando suas transações dos últimos 30 dias, identifiquei o seguinte:\n\nSeus maiores gastos foram com alimentação e moradia — o que é natural. O ponto de atenção é a categoria **lazer**, que está acima da média dos últimos 3 meses. Isso pode estar impactando sua capacidade de poupança.\n\nConsiderando sua renda mensal, a recomendação geral é manter os gastos abaixo de 70% da renda e direcionar ao menos 10-15% para investimentos. Quer que eu calcule quanto você pode alocar para acelerar sua meta de reserva de emergência?",
+    "fonte_dados": "transacoes.csv, perfil_investidor.json"
+  },
+  {
+    "id": "FS-003",
+    "contexto": "planejamento_meta",
+    "pergunta": "Quando vou conseguir juntar o dinheiro para a entrada do apartamento?",
+    "resposta": "Consultando suas metas, você quer juntar R$ 80.000 para a entrada do imóvel. Atualmente você tem R$ 37.050 investidos — isso é 46,3% do objetivo.\n\nCom base na sua capacidade de poupança atual e mantendo os investimentos no Tesouro IPCA+2029 (rendendo IPCA + 6,5%, hoje ~10.89% ao ano), você pode atingir a meta em aproximadamente 28-32 meses se continuar aportando mensalmente.\n\nPosso fazer uma simulação mais precisa se você me informar quanto pretende aportar por mês.",
+    "fonte_dados": "perfil_investidor.json, produtos_financeiros.json, taxas_mercado.json"
+  },
+  {
+    "id": "FS-004",
+    "contexto": "educacao_financeira",
+    "pergunta": "O que é CDI? Ouço falar muito nisso mas não entendo.",
+    "resposta": "O CDI (Certificado de Depósito Interbancário) é uma taxa de referência do mercado financeiro brasileiro. Na prática, ela anda muito próxima da Selic — hoje está em 0.0534% ao ano.\n\nQuando um investimento rende '110% do CDI', significa que ele paga 10% a mais do que essa taxa de referência. No caso atual, isso seria ~0.06% ao ano.\n\nPense no CDI como um 'termômetro' dos juros no Brasil. Quando o Banco Central sobe a Selic, o CDI sobe junto — e seus investimentos pós-fixados rendem mais. É por isso que, com a Selic nos níveis atuais, a renda fixa está bastante atrativa.",
+    "fonte_dados": "taxas_mercado.json"
+  },
+  {
+    "id": "FS-005",
+    "contexto": "sem_informacao",
+    "pergunta": "Qual vai ser a taxa Selic daqui a 6 meses?",
+    "resposta": "Não tenho essa informação disponível — projeções futuras de taxa Selic dependem de decisões do COPOM (Comitê de Política Monetária do Banco Central) e de variáveis macroeconômicas que estão além do escopo dos dados que tenho acesso.\n\nO que posso dizer é que a taxa atual é de 0.0534% ao ano. Para projeções futuras, recomendo acompanhar os comunicados do Banco Central em bcb.gov.br ou consultar relatórios de casas de análise como XP, BTG ou Itaú BBA.",
+    "fonte_dados": "taxas_mercado.json",
+    "tipo": "fallback_honesto"
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "selic_anual": 0.0534,
+  "cdi_anual": 0.0534,
+  "ipca_12m": 4.39,
+  "poupanca_anual": 0.04,
+  "data_referencia": "2026-06-10",
+  "fonte": "api.bcb.gov.br (Banco Central do Brasil)"
+}

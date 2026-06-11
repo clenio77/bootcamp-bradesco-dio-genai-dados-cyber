@@ -1,0 +1,98 @@
+{
+  "cliente": {
+    "id": "CLI-00042",
+    "nome": "Carlos Eduardo Mendes",
+    "cpf": "***.***.***-**",
+    "idade": 34,
+    "profissao": "Analista de Sistemas",
+    "cidade": "Uberlândia",
+    "estado": "MG",
+    "renda_mensal": 5500.0,
+    "tempo_banco_anos": 7,
+    "segmento": "Bradesco Prime"
+  },
+  "perfil_risco": {
+    "classificacao": "moderado",
+    "score": 62,
+    "descricao": "Investidor que busca equilíbrio entre segurança e rentabilidade. Aceita volatilidade moderada em parte da carteira para potencializar ganhos, mas prioriza liquidez para emergências.",
+    "ultima_atualizacao": "2026-04-26"
+  },
+  "financas": {
+    "patrimonio_total": 48750.0,
+    "saldo_conta_corrente": 3200.0,
+    "saldo_poupanca": 8500.0,
+    "total_investido": 37050.0,
+    "dividas_ativas": 0.0,
+    "limite_cartao_credito": 4500.0,
+    "gasto_mensal_medio_6m": 8493.92,
+    "capacidade_poupanca_mensal": -2993.92,
+    "gastos_ultimos_30d_por_categoria": {
+      "alimentacao": 2371.76,
+      "educacao": 890.42,
+      "investimento": 9132.88,
+      "lazer": 639.12,
+      "moradia": 1949.85,
+      "salario": 5500.0,
+      "saude": 823.88,
+      "transporte": 372.96
+    }
+  },
+  "carteira_atual": [
+    {
+      "produto": "CDB Bradesco 110% CDI",
+      "valor_aplicado": 15000.0,
+      "data_aplicacao": "2025-11-12",
+      "vencimento": "2026-11-12",
+      "rentabilidade_contratada": "110% do CDI (0.06% a.a.)"
+    },
+    {
+      "produto": "Tesouro Selic 2027",
+      "valor_aplicado": 12050.0,
+      "data_aplicacao": "2025-07-25",
+      "vencimento": "2027-03-01",
+      "rentabilidade_contratada": "Selic (0.0534% a.a.)"
+    },
+    {
+      "produto": "Fundo DI Bradesco",
+      "valor_aplicado": 10000.0,
+      "data_aplicacao": "2026-03-12",
+      "vencimento": "sem vencimento (resgate diário)",
+      "rentabilidade_contratada": "~100% do CDI (0.0534% a.a.)"
+    }
+  ],
+  "metas": [
+    {
+      "id": "META-01",
+      "descricao": "Reserva de emergência (6x renda mensal)",
+      "valor_alvo": 33000.0,
+      "valor_atual": 8500.0,
+      "prazo": "2027-03-07",
+      "progresso_pct": 25.8,
+      "status": "em_andamento"
+    },
+    {
+      "id": "META-02",
+      "descricao": "Viagem internacional — Europa",
+      "valor_alvo": 18000.0,
+      "valor_atual": 4200.0,
+      "prazo": "2027-12-02",
+      "progresso_pct": 23.3,
+      "status": "em_andamento"
+    },
+    {
+      "id": "META-03",
+      "descricao": "Entrada para imóvel próprio",
+      "valor_alvo": 80000.0,
+      "valor_atual": 37050.0,
+      "prazo": "2029-06-09",
+      "progresso_pct": 46.3,
+      "status": "em_andamento"
+    }
+  ],
+  "preferencias": {
+    "canal_favorito": "app",
+    "receber_alertas": true,
+    "frequencia_relatorio": "mensal",
+    "aceita_contato_assessor": true
+  }
+}

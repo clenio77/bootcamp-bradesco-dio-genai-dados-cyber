@@ -1,0 +1,174 @@
+[
+  {
+    "id": "PROD-001",
+    "nome": "Poupança Bradesco",
+    "tipo": "poupanca",
+    "categoria_risco": "baixo",
+    "rentabilidade_anual": 0.04,
+    "rentabilidade_descricao": "0.04% a.a. (70% da Selic, regime atual)",
+    "liquidez": "diaria",
+    "prazo_minimo_dias": 0,
+    "valor_minimo": 1.0,
+    "garantia_fgc": true,
+    "ir_incidente": false,
+    "perfil_indicado": [
+      "conservador",
+      "iniciante"
+    ],
+    "observacao": "Menor rentabilidade entre os produtos; indicada apenas para prazo muito curto."
+  },
+  {
+    "id": "PROD-002",
+    "nome": "Tesouro Selic 2027",
+    "tipo": "tesouro_direto",
+    "categoria_risco": "baixo",
+    "rentabilidade_anual": 0.0534,
+    "rentabilidade_descricao": "Selic (0.0534% a.a.) — pós-fixado",
+    "liquidez": "D+1",
+    "prazo_minimo_dias": 1,
+    "valor_minimo": 30.0,
+    "garantia_fgc": false,
+    "garantia_tesouro_nacional": true,
+    "ir_incidente": true,
+    "tabela_ir": "regressiva (22,5% até 180d → 15% acima de 720d)",
+    "perfil_indicado": [
+      "conservador",
+      "moderado",
+      "iniciante"
+    ],
+    "observacao": "Mais seguro do país. Ideal para reserva de emergência e objetivos de curto/médio prazo."
+  },
+  {
+    "id": "PROD-003",
+    "nome": "CDB Bradesco 100% CDI",
+    "tipo": "cdb",
+    "categoria_risco": "baixo",
+    "rentabilidade_anual": 0.05,
+    "rentabilidade_descricao": "100% do CDI (0.05% a.a.)",
+    "liquidez": "no_vencimento",
+    "prazo_minimo_dias": 90,
+    "valor_minimo": 500.0,
+    "garantia_fgc": true,
+    "ir_incidente": true,
+    "tabela_ir": "regressiva",
+    "perfil_indicado": [
+      "conservador",
+      "moderado"
+    ],
+    "observacao": "Boa opção para objetivos de médio prazo com data definida."
+  },
+  {
+    "id": "PROD-004",
+    "nome": "CDB Bradesco 110% CDI",
+    "tipo": "cdb",
+    "categoria_risco": "baixo",
+    "rentabilidade_anual": 0.06,
+    "rentabilidade_descricao": "110% do CDI (0.06% a.a.)",
+    "liquidez": "no_vencimento",
+    "prazo_minimo_dias": 180,
+    "valor_minimo": 5000.0,
+    "garantia_fgc": true,
+    "ir_incidente": true,
+    "tabela_ir": "regressiva",
+    "perfil_indicado": [
+      "moderado",
+      "conservador"
+    ],
+    "observacao": "Rentabilidade superior ao Tesouro Selic para quem tem prazo definido."
+  },
+  {
+    "id": "PROD-005",
+    "nome": "LCI Bradesco",
+    "tipo": "lci",
+    "categoria_risco": "baixo",
+    "rentabilidade_anual": 0.05,
+    "rentabilidade_descricao": "92% do CDI (0.05% a.a.) — isento de IR para PF",
+    "liquidez": "no_vencimento",
+    "prazo_minimo_dias": 90,
+    "valor_minimo": 1000.0,
+    "garantia_fgc": true,
+    "ir_incidente": false,
+    "perfil_indicado": [
+      "conservador",
+      "moderado"
+    ],
+    "observacao": "Isenção de IR torna rentabilidade líquida equivalente a CDB de ~108% CDI."
+  },
+  {
+    "id": "PROD-006",
+    "nome": "Tesouro IPCA+ 2029",
+    "tipo": "tesouro_direto",
+    "categoria_risco": "medio",
+    "rentabilidade_anual": 10.89,
+    "rentabilidade_descricao": "IPCA (4.39%) + 6,50% a.a. = ~10.89% a.a. (proteção inflacionária)",
+    "liquidez": "D+1",
+    "prazo_minimo_dias": 1,
+    "valor_minimo": 30.0,
+    "garantia_fgc": false,
+    "garantia_tesouro_nacional": true,
+    "ir_incidente": true,
+    "tabela_ir": "regressiva",
+    "perfil_indicado": [
+      "moderado",
+      "agressivo"
+    ],
+    "observacao": "Protege o poder de compra. Sofre marcação a mercado — idealmente mantido até o vencimento."
+  },
+  {
+    "id": "PROD-007",
+    "nome": "Fundo DI Bradesco",
+    "tipo": "fundo_rf",
+    "categoria_risco": "baixo",
+    "rentabilidade_anual": 0.05,
+    "rentabilidade_descricao": "~98% do CDI (0.05% a.a.) após taxa de administração",
+    "liquidez": "D+0",
+    "prazo_minimo_dias": 0,
+    "valor_minimo": 100.0,
+    "garantia_fgc": false,
+    "ir_incidente": true,
+    "come_cotas": true,
+    "perfil_indicado": [
+      "conservador",
+      "moderado",
+      "iniciante"
+    ],
+    "observacao": "Ideal para reserva de liquidez. Come-cotas pode reduzir rentabilidade no longo prazo."
+  },
+  {
+    "id": "PROD-008",
+    "nome": "Fundo de Ações Bradesco FIA",
+    "tipo": "fundo_acoes",
+    "categoria_risco": "alto",
+    "rentabilidade_anual": null,
+    "rentabilidade_descricao": "Variável — benchmark: Ibovespa. Retorno histórico: ~12-18% a.a. (sem garantia)",
+    "liquidez": "D+30",
+    "prazo_minimo_dias": 365,
+    "valor_minimo": 1000.0,
+    "garantia_fgc": false,
+    "ir_incidente": true,
+    "tabela_ir": "15% sobre ganhos (resgate)",
+    "perfil_indicado": [
+      "agressivo"
+    ],
+    "observacao": "Risco elevado. Recomendado apenas para horizonte de 5+ anos e como parte da carteira."
+  },
+  {
+    "id": "PROD-009",
+    "nome": "Previdência PGBL Bradesco",
+    "tipo": "previdencia",
+    "categoria_risco": "medio",
+    "rentabilidade_anual": 0.05,
+    "rentabilidade_descricao": "~95% CDI (0.05% a.a.) na modalidade conservadora",
+    "liquidez": "no_vencimento",
+    "prazo_minimo_dias": 730,
+    "valor_minimo": 100.0,
+    "garantia_fgc": false,
+    "ir_incidente": true,
+    "beneficio_fiscal": "Dedução de até 12% da renda bruta tributável no IR (declaração completa)",
+    "perfil_indicado": [
+      "moderado",
+      "conservador"
+    ],
+    "observacao": "Vantajoso para quem faz declaração completa do IR. Foco em aposentadoria."
+  }
+]

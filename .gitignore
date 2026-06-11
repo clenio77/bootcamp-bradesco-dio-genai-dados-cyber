@@ -13,3 +13,15 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .DS_Store
+
+# Variáveis de ambiente e segredos
+.env
+.env.local
+.env.*
+
+# Compactados e Zips
+*.zip
+*.rar
+*.tar.gz
+
+
