@@ -126,6 +126,17 @@ Cada cenário verifica se a resposta usa os dados do contexto — não valores i
 | Avaliação manual de 5 cenários | Amostra pequena para medir fidelidade real | Cenários cobrindo os riscos principais (alucinação de taxa, fallback, limite de escopo) | Avaliar 50+ perguntas com LLM-as-judge |
 | Sem métricas de latência | Não sabemos quanto tempo cada turno leva | — | Adicionar timer por turno no modo `--debug` |
 
+### 5.1 Respostas Incompletas — Diagnóstico e Correção
+
+Durante os testes com a API real do Gemini, identificamos que algumas perguntas complexas (investimentos, análises financeiras detalhadas) produziam respostas **truncadas** — cortadas no meio sem conclusão. A análise de causa raiz revelou **4 problemas** inter-relacionados:
+
+| Problema | Causa Raiz | Impacto | Correção Aplicada |
+|---|---|---|---|
+| `max_output_tokens=1024` | Limite de saída muito baixo para respostas financeiras detalhadas (~750 palavras) | Respostas cortadas abruptamente | Aumentado para **4096 tokens** (~3000 palavras) |
+| `resp.text` sem validação | Se o safety filter do Gemini bloquear a resposta, `resp.text` retorna `None` | Crash silencioso (TypeError) | Verificação explícita + fallback com mensagem clara |
+| Sem checagem de `finish_reason` | Respostas truncadas pelo limite de tokens passavam silenciosamente | Usuário vê resposta incompleta sem explicação | Verificação de `finish_reason` na resposta |
+| `except Exception` genérico no retry | Erros de programação (bugs) eram engolidos pelo retry | Mascarava bugs reais, atrasando diagnóstico | Retry apenas para exceções de rede/API (503, 429, timeout) |
+
 ---
 
 ## 6. Resumo Executivo

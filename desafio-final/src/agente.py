@@ -321,17 +321,34 @@ Ao concluir respostas sobre produtos ou metas, ofereça sempre um próximo passo
     def chamar_gemini_com_retry(self, contexto: str, mensagem: str, max_retries: int = 3) -> str:
         """Executa chamadas ao Gemini com tentativas de repetição e atraso exponencial para falhas temporárias (como 503)."""
         import time
-        atraso = 1.0
+        from google.api_core import exceptions as google_exceptions
+        atraso = 1.5
         ultimo_erro = None
+        erros_retryable = (ConnectionError, TimeoutError, OSError)
+        
+        # Tenta adicionar exceções específicas do Google API se disponíveis
+        try:
+            erros_retryable = erros_retryable + (
+                google_exceptions.ServiceUnavailable,
+                google_exceptions.TooManyRequests,
+                google_exceptions.InternalServerError,
+                google_exceptions.DeadlineExceeded,
+            )
+        except (ImportError, AttributeError):
+            pass
+        
         for tentativa in range(max_retries):
             try:
                 return self.chamar_gemini(contexto, mensagem)
-            except Exception as e:
+            except erros_retryable as e:
                 ultimo_erro = e
                 # Apenas aguarda se houver outra tentativa restante
                 if tentativa < max_retries - 1:
                     time.sleep(atraso)
                     atraso *= 2.0
+            except Exception as e:
+                # Erros não-retryable (programação, auth, etc.) devem subir imediatamente
+                raise
         raise ultimo_erro
 
     def chamar_gemini(self, contexto: str, mensagem: str) -> str:
@@ -355,9 +372,26 @@ Ao concluir respostas sobre produtos ou metas, ofereça sempre um próximo passo
             config=self.types.GenerateContentConfig(
                 system_instruction=self.system_prompt,
                 temperature=0.3,
-                max_output_tokens=1024,
+                max_output_tokens=4096,
             ),
         )
+        
+        # Proteção contra resposta bloqueada pelo safety filter do Gemini
+        if resp.text is None:
+            # Verificar se houve bloqueio por filtro de segurança
+            if hasattr(resp, 'candidates') and resp.candidates:
+                candidate = resp.candidates[0]
+                finish = getattr(candidate, 'finish_reason', None)
+                if finish and str(finish) not in ('STOP', 'FinishReason.STOP', '1'):
+                    raise RuntimeError(
+                        f"Resposta bloqueada pelo Gemini (finish_reason={finish}). "
+                        "O filtro de segurança pode ter identificado conteúdo sensível."
+                    )
+            raise RuntimeError(
+                "A API do Gemini retornou uma resposta vazia. "
+                "Isso pode ocorrer por bloqueio de conteúdo ou instabilidade temporária."
+            )
+        
         return resp.text
 
     def aplicar_guardrails(self, resposta: str) -> tuple:

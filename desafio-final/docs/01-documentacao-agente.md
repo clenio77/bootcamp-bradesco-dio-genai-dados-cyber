@@ -75,7 +75,11 @@ O agente se comporta como um **especialista financeiro empático e confiável** 
 
 ### Diagrama de Arquitetura & Fluxo de Dados
 
-![BIA Agente Financeiro - Arquitetura & Fluxo de Dados](file:///home/clenio/.gemini/antigravity-ide/brain/f6c11641-3ba4-4c70-a9d8-86399588491a/fluxo_agente_bia_1781140652827.png)
+![BIA Agente Financeiro - Arquitetura & Fluxo de Dados](diagrama_fluxo_bia.png)
+
+### Diagrama de Classes (UML)
+
+![BIA Agente Financeiro - Diagrama de Classes](diagrama_classes_bia.png)
 
 ### Fluxo de Sequência das Interações
 
